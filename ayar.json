@@ -1,0 +1,10 @@
+{
+  "ad": "detectra-openfake",
+  "kaynak": "https://huggingface.co/s-gehring/detectra-openfake",
+  "lisans": "CC BY-NC 4.0 (ticari olmayan kullanım)",
+  "dosya": "model.onnx",
+  "cikis": "logits",
+  "videoGirdisi": true,
+  "kalibrasyon": { "a": 1, "b": 0 },
+  "esik": { "sahte": 0.95, "gercek": 0.4 }
+}

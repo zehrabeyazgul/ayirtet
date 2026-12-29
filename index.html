@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerçek mi, yapay zekâ mı?</title>
+<style>
+:root{--zemin:#f4f6f5;--kart:#fff;--yazi:#17211d;--soluk:#5b6963;--cizgi:#cfd8d3;--vurgu:#0b6b50;--sahte:#b3361b;--kararsiz:#8a6100;--gercek:#0b6b50}
+@media (prefers-color-scheme:dark){:root{--zemin:#111715;--kart:#1a2320;--yazi:#e7eeea;--soluk:#9aaaa3;--cizgi:#34423c;--vurgu:#5cc7a1;--sahte:#ff8a6b;--kararsiz:#e6b84d;--gercek:#5cc7a1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:17px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:40px 20px 56px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+p{margin:0 0 14px}.soluk{color:var(--soluk)}
+#alan{display:block;margin:26px 0 12px;border:2px dashed var(--cizgi);border-radius:14px;background:var(--kart);padding:44px 20px;text-align:center;cursor:pointer}
+#alan:hover,#alan.ustunde,#alan:focus-within{border-color:var(--vurgu)}
+#alan b{display:block;font-size:20px;margin-bottom:4px}
+#dosya{position:absolute;opacity:0;width:1px;height:1px}
+#durum{min-height:26px;font-size:15px;color:var(--soluk)}
+#sonuc{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;margin-top:12px}
+#onizleme{display:block;width:100%;max-height:420px;object-fit:contain;background:#0001}
+.ic{padding:22px}
+#hukum{font-size:25px;font-weight:700;line-height:1.25;margin:0 0 4px}
+.sahte{color:var(--sahte)}.kararsiz{color:var(--kararsiz)}.gercek{color:var(--gercek)}
+.cubuk{height:12px;border-radius:6px;background:var(--cizgi);overflow:hidden;margin:16px 0 6px}
+#dolu{height:100%;width:0;background:currentColor;border-radius:6px;transition:width .4s}
+.uclar{display:flex;justify-content:space-between;font-size:14px;color:var(--soluk)}
+#ayrinti{font-size:14px;margin:14px 0 0}
+section{margin-top:36px}h2{font-size:19px;margin:0 0 8px}a{color:var(--vurgu)}
+@media (prefers-reduced-motion:reduce){#dolu{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Gerçek mi, yapay zekâ mı?</h1>
+  <p class="soluk">Bir görsel yükleyin, yapay zekâ ile üretilmiş olma ihtimalini söyleyelim. Görsel bilgisayarınızdan çıkmaz, inceleme tarayıcınızda yapılır.</p>
+  <label id="alan"><input id="dosya" type="file" accept="image/*"><b>Görsel seçin</b><span class="soluk">ya da buraya sürükleyin, Ctrl+V ile yapıştırın</span></label>
+  <div id="durum" role="status">Model hazırlanıyor…</div>
+  <div id="sonuc" hidden>
+    <img id="onizleme" alt="Yüklediğiniz görsel">
+    <div class="ic" aria-live="polite">
+      <p id="hukum"></p><p id="aciklama" class="soluk"></p>
+      <div id="olcek"><div class="cubuk"><div id="dolu"></div></div><div class="uclar"><span>Gerçek</span><span>Yapay zekâ</span></div></div>
+      <p id="ayrinti" class="soluk"></p>
+    </div>
+  </div>
+  <section><h2>Sonucu nasıl okumalı?</h2>
+    <p>Bu bir tahmindir, kanıt değildir. Araç gerçek bir fotoğrafı yanlışlıkla suçlayabilir, iyi yapılmış bir yapay görseli de kaçırabilir. Tek başına bu sonuca bakarak kimse hakkında karar vermeyin.</p>
+    <p class="soluk">Küçük, bulanık ya da defalarca paylaşılmış görsellerde ve yalnız bir köşesi değiştirilmiş fotoğraflarda sonuç daha az güvenilirdir.</p>
+    <p class="soluk" id="kunye"></p></section>
+</main>
+<script type="module">
+const $ = i => document.getElementById(i), isci = new Worker('./dedektor.js', { type: 'module' });
+let ayar, no = 0, url;
+const durum = m => $('durum').textContent = m;
+isci.onerror = () => durum('Model başlatılamadı. Tarayıcınızı güncelleyip yeniden deneyin.');
+isci.onmessage = ({ data: d }) => {
+  if (d.tur === 'ilerleme') { if (!ayar) durum(d.oran == null ? 'Model indiriliyor…' : `Model indiriliyor: %${Math.round(d.oran * 100)} (yalnız ilk açılışta)`); }
+  else if (d.tur === 'hazir') { ayar = d.ayar; durum(no ? 'İnceleniyor…' : 'Hazır.'); $('kunye').append('Model: ', Object.assign(document.createElement('a'), { href: ayar.kaynak, textContent: ayar.ad }), `, lisans: ${ayar.lisans}.`, ' ', Object.assign(document.createElement('a'), { href: 'https://github.com/cagrisahin58/sahte-goruntu-tespiti#readme', textContent: 'Kaynaklar ve lisanslar' })); }
+  else if (d.tur === 'hata') durum('Hata: ' + d.mesaj);
+  else if (d.tur === 'sonuc' && d.no === no) goster(d);
+};
+function goster(d) {
+  durum('Hazır.'); $('olcek').hidden = !!d.hata; $('ayrinti').textContent = '';
+  if (d.hata) { $('hukum').className = ''; $('hukum').textContent = 'İncelenemedi'; $('aciklama').textContent = d.hata; return; }
+  const p = d.olasilik, s = p >= ayar.esik.sahte ? 'sahte' : p <= ayar.esik.gercek ? 'gercek' : 'kararsiz';
+  $('hukum').className = $('dolu').className = s;
+  $('hukum').textContent = { sahte: 'Büyük ihtimalle yapay zekâ', gercek: 'Yapay zekâ izi bulunamadı', kararsiz: 'Kararsız kaldık' }[s];
+  $('aciklama').textContent = { sahte: 'Görselde yapay zekâ üretimine benzeyen izler var.', gercek: 'Görsel gerçek fotoğraflara benziyor.', kararsiz: 'Bazı izler var ama bir şey söylemeye yetmiyor.' }[s];
+  $('dolu').style.cssText = `width:${Math.max(2, p * 100)}%;background:var(--${s})`;
+  $('ayrinti').textContent = `Yapay zekâ puanı: 100 üzerinden ${Math.round(p * 100)}. Boyut ${d.width}×${d.height}, süre ${(d.sure / 1000).toFixed(1)} sn.`;
+}
+function al(f) {
+  if (!f) return; no++; URL.revokeObjectURL(url); url = URL.createObjectURL(f);
+  $('onizleme').src = url; $('sonuc').hidden = false; $('hukum').className = ''; $('hukum').textContent = 'İnceleniyor…'; $('aciklama').textContent = $('ayrinti').textContent = ''; $('olcek').hidden = true;
+  if (ayar) durum('İnceleniyor…'); isci.postMessage({ no, blob: f });
+}
+$('dosya').onchange = e => { al(e.target.files[0]); e.target.value = ''; };
+addEventListener('paste', e => al([...e.clipboardData.files].find(f => f.type.startsWith('image/'))));
+addEventListener('dragover', e => { e.preventDefault(); $('alan').classList.add('ustunde'); });
+addEventListener('dragleave', () => $('alan').classList.remove('ustunde'));
+addEventListener('drop', e => { e.preventDefault(); $('alan').classList.remove('ustunde'); al(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
