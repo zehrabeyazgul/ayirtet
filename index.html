@@ -27,13 +27,21 @@ p{margin:0 0 14px}.soluk{color:var(--soluk)}
 .uclar{display:flex;justify-content:space-between;font-size:14px;color:var(--soluk)}
 #ayrinti{font-size:14px;margin:14px 0 0}
 section{margin-top:36px}h2{font-size:19px;margin:0 0 8px}a{color:var(--vurgu)}
+#rehber{margin-top:56px;padding-top:32px;border-top:1px solid var(--cizgi)}
+.buyuk{font-size:28px;line-height:1.2;letter-spacing:-.01em}h3{font-size:19px;margin:34px 0 8px;scroll-margin-top:16px}
+#rehber li{margin-bottom:8px}#rehber ol,#rehber ul{padding-left:24px;margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0;font-size:15px}
+.tablo{overflow-x:auto;margin:0 0 16px}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--cizgi);vertical-align:top;font-variant-numeric:tabular-nums}
+pre{overflow-x:auto;background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:14px;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
 @media (prefers-reduced-motion:reduce){#dolu{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <h1>Gerçek mi, yapay zekâ mı?</h1>
-  <p class="soluk">Bir görsel yükleyin, yapay zekâ ile üretilmiş olma ihtimalini söyleyelim. Görsel bilgisayarınızdan çıkmaz, inceleme tarayıcınızda yapılır.</p>
+  <p class="soluk">Bir görsel yükleyin, yapay zekâ ile üretilmiş olma ihtimalini söyleyelim. Görsel bilgisayarınızdan çıkmaz, inceleme tarayıcınızda yapılır. <a href="#rehber">Bunu nasıl yaptık?</a></p>
   <label id="alan"><input id="dosya" type="file" accept="image/*"><b>Görsel seçin</b><span class="soluk">ya da buraya sürükleyin, Ctrl+V ile yapıştırın</span></label>
   <div id="durum" role="status">Model hazırlanıyor…</div>
   <div id="sonuc" hidden>
@@ -48,6 +56,112 @@ section{margin-top:36px}h2{font-size:19px;margin:0 0 8px}a{color:var(--vurgu)}
     <p>Bu bir tahmindir, kanıt değildir. Araç gerçek bir fotoğrafı yanlışlıkla suçlayabilir, iyi yapılmış bir yapay görseli de kaçırabilir. Tek başına bu sonuca bakarak kimse hakkında karar vermeyin.</p>
     <p class="soluk">Küçük, bulanık ya da defalarca paylaşılmış görsellerde ve yalnız bir köşesi değiştirilmiş fotoğraflarda sonuç daha az güvenilirdir.</p>
     <p class="soluk" id="kunye"></p></section>
+  <article id="rehber">
+    <h2 class="buyuk">Bunu nasıl yaptık?</h2>
+    <p>Bu bölüm, sayfanın arkasındaki işi baştan sona anlatır: hangi modelleri denedik, neyi eğittik, ne işe yaramadı ve benzerini yapmak isteyen nereden başlamalı. Çalışma 29 Aralık 2026'da yapıldı.</p>
+    <p>Özetle: Hazır modelleri aynı görsellerle yarıştırdık, tarayıcıda çalışacak kadar küçük olanlar arasından en iyisini seçtik. Sonra daha iyisini eğitmeyi denedik. Bizim modelimiz son sınavı geçemedi, bu yüzden sayfada hazır model çalışıyor.</p>
+    <nav aria-label="Rehber başlıkları"><a href="#model">Sayfadaki model</a><a href="#altyapi">Altyapı</a><a href="#secim">Model seçimi</a><a href="#egitim">Eğitim denememiz</a><a href="#sinav">Son sınav</a><a href="#tarayici">Tarayıcıda çalıştırma</a><a href="#kendin">Kendin dene</a><a href="#gelistirme">Nasıl geliştirilir?</a><a href="#dersler">Dersler</a></nav>
+
+    <h3 id="model">Sayfada hangi model var?</h3>
+    <p>Sayfada <a href="https://huggingface.co/s-gehring/detectra-openfake">detectra-openfake</a> çalışıyor. Modeli biz eğitmedik, Hugging Face'ten hazır aldık. Yapısı ViT-S/16: Görseli 384×384 piksele getirip 16×16'lık karelere bölen, kareler arasındaki ilişkiye bakarak tek bir puan üreten küçük bir görüntü modeli.</p>
+    <p>Modelin geçmişi üç adımlı bir ön eğitim zinciri:</p>
+    <ol>
+      <li><a href="https://huggingface.co/OwensLab/commfor-model-384">Community Forensics</a> ekibi, ViT-S modelini gerçek ve yapay görselleri ayırmak için eğitti.</li>
+      <li>TensorFold bunun üzerine <a href="https://huggingface.co/TensorFold/detectra-v1">Detectra</a>'yı geliştirdi.</li>
+      <li>s-gehring, Detectra'yı <a href="https://huggingface.co/datasets/ComplexDataLab/OpenFake">OpenFake</a> veri setinden yaklaşık 60 bin görsel ve ek görsellerle 3 tur daha eğitti, sonra 8 bite sıkıştırdı. Dosya bu sayede 40 MB.</li>
+    </ol>
+
+    <h3 id="altyapi">Altyapımız neydi?</h3>
+    <p>İşler, 16 GB bellekli tek bir RTX 5060 Ti ekran kartı olan ikinci bir bilgisayarda yürüdü. Ona ağ üzerinden komut satırıyla (SSH) bağlandık. Üzerinde Windows, onun içinde Linux (WSL, Ubuntu 22.04) vardı. Her denemeyi Docker kaplarında çalıştırdık. Kap, bir programı kendi kütüphaneleriyle kapalı bir kutuda çalıştırır; böylece birbirine uymayan kütüphane sürümleri çakışmaz.</p>
+    <p>Kullandığımız başlıca araçlar: Python, PyTorch, timm (görüntü modelleri), transformers, scikit-learn (ölçüm), ONNX Runtime (modeli tarayıcıya taşıma). Modelleri ve veri setlerini Hugging Face'ten indirdik. Veri setlerinin tamamı çok büyük olduğu için yalnız ihtiyacımız olan parçaları çektik.</p>
+
+    <h3 id="secim">Modeli nasıl seçtik?</h3>
+    <p>Önce GitHub'daki hazır projeleri denedik. Çalıştırabildiğimiz beş genel amaçlı projenin hiçbiri güncel görsellerde yazı turadan belirgin biçimde iyi değildi (AUC 0,45-0,57). Bunların üçü CIFAKE adlı veri setiyle eğitilmişti ve kendi setlerinde %91-94 doğruydu. CIFAKE yalnız 32×32 piksellik resimlerden ve tek bir eski üreticiden oluşuyor; model bugünün görsellerini hiç görmemiş oluyor.</p>
+    <p>Sonra Hugging Face'teki 12 modeli aynı 849 güncel görselle sınadık (426 gerçek, 423 sahte). Bütün görselleri aynı boyut sınırına küçültüp aynı kalitede JPEG olarak kaydettik. Yoksa model sahteliği değil, dosya türünü öğrenmiş olabilir.</p>
+    <p>AUC, modele biri gerçek biri sahte iki görsel verildiğinde sahteye daha yüksek puan verme ihtimalidir; 0,50 yazı tura, 1,00 kusursuz. Yakalama, gerçek fotoğrafların yaklaşık %5'i yanlış suçlanırken bulunan sahtelerin oranıdır. Öne çıkan beş model:</p>
+    <div class="tablo"><table><thead><tr><th>Model</th><th>AUC</th><th>Yakalama</th><th>İndirme</th></tr></thead><tbody>
+      <tr><td>Smaug</td><td>0,975</td><td>%89</td><td>878 MB</td></tr>
+      <tr><td>detectra-openfake</td><td>0,952</td><td>%76</td><td>40 MB</td></tr>
+      <tr><td>Bombek1 (SigLIP + DINOv2)</td><td>0,937</td><td>%74</td><td>2,1 GB</td></tr>
+      <tr><td>wiltodelta</td><td>0,925</td><td>%68</td><td>61 MB</td></tr>
+      <tr><td>haywoodsloan</td><td>0,899</td><td>%61</td><td>781 MB</td></tr>
+    </tbody></table></div>
+    <p>Smaug daha başarılıydı ama 878 MB'ı ziyaretçinin tarayıcısına indirtmek olmazdı. detectra-openfake ona yakın sonuç verip 40 MB yer kapladığı için seçildi. Bir not: Bu model OpenFake ile eğitildi ve sınama görsellerinin bir bölümü OpenFake'in sınav kısmından geliyordu, yani burada biraz avantajlı olabilir.</p>
+
+    <h3 id="egitim">Kendi eğitim denememiz</h3>
+    <p>Sıfırdan başlamadık ve LoRA kullanmadık. Ön eğitimli Detectra modelini aldık ve bütün katmanlarını yeni görsellerle eğitmeye devam ettik; buna tam ince ayar denir. LoRA, büyük bir modelin ağırlıklarını dondurup yanına küçük eğitilebilir parçalar ekleyen yöntemdir ve bellek yetmediğinde işe yarar. Bizim modelimiz yaklaşık 22 milyon ağırlıkla küçük olduğundan tamamı ekran kartına rahatça sığdı.</p>
+    <p>Eğitimde 6174 görsel (3223 gerçek, 2951 sahte), ara kontrolde 946 görsel kullandık. Kaynaklar OpenFake, onun Reddit eki ve Tiny-GenImage'dı. Sınama görselleriyle aynı ya da çok benzer olanları, görsellerin parmak izlerini karşılaştırarak ayıkladık.</p>
+    <div class="tablo"><table><tbody>
+      <tr><th>Başlangıç modeli</th><td>TensorFold/detectra-v1 (ViT-S/16, 384 piksel)</td></tr>
+      <tr><th>Tur sayısı</th><td>8</td></tr>
+      <tr><th>Bir adımda görsel</th><td>40</td></tr>
+      <tr><th>Öğrenme hızı</th><td>0,00006; girişe yakın katmanlarda kademeli olarak daha düşük</td></tr>
+      <tr><th>Eniyileyici</th><td>AdamW, ağırlıkların hareketli ortalamasıyla (EMA)</td></tr>
+      <tr><th>Süre</th><td>yaklaşık 6 dakika</td></tr>
+    </tbody></table></div>
+    <p>İnternetteki görseller küçültülüp tekrar tekrar kaydedildiği için eğitim görsellerini rastgele küçülttük, JPEG ve WebP ile sıkıştırdık, bazılarını hafifçe bulanıklaştırdık, kırptık ve aynaladık.</p>
+    <p>İki yol denedik. Birincisinde model yalnız doğru etiketlerden öğrendi. İkincisinde büyük model Smaug'un verdiği puanları da öğretmen olarak kullandı; buna bilgi damıtma denir. Ara kontrolde AUC 0,828'den sırasıyla 0,962'ye ve 0,957'ye çıktı. Yani öğretmen eklemek fayda getirmedi.</p>
+
+    <h3 id="sinav">Son sınav ve sonuç</h3>
+    <p>Ara kontrol iyi görünüyordu ama asıl soru, modelin hiç görmediği bir kaynakta ne yapacağıydı. Bunun için So-Fake-OOD setinden, önceki hiçbir kararda kullanmadığımız 1085 görsel ayırdık (418 gerçek, 15 üreticiden 667 sahte).</p>
+    <div class="tablo"><table><thead><tr><th>Model</th><th>AUC</th><th>Yakalama</th></tr></thead><tbody>
+      <tr><td>Smaug</td><td>0,963</td><td>%85</td></tr>
+      <tr><td>detectra-openfake (sayfadaki)</td><td>0,957</td><td>%83</td></tr>
+      <tr><td>Sayfadaki + bizim eğittiğimiz</td><td>0,921</td><td>%67</td></tr>
+      <tr><td>Bizim eğittiğimiz</td><td>0,851</td><td>%51</td></tr>
+    </tbody></table></div>
+    <p>Bizim model tanıdığı kaynaklarda iyi, yabancı kaynakta zayıf kaldı. Bu yüzden sayfaya koymadık. En olası neden eğitim verimizin azlığı ve kaynak çeşidinin darlığı, ama bunu ayrıca sınamadık.</p>
+    <p>Sayfa, puan 95 ve üzerindeyse "yapay zekâ", 40 ve altındaysa "iz bulunamadı", arasında "kararsız" der. Bu ayarla son sınavda sahtelerin %82'sine "yapay zekâ" dedi, gerçek fotoğrafların %5'ini yanlış suçladı. İlk 849 görselde aynı ayar sahtelerin %68'ini yakalıyordu. 95 sınırını son sınava bakarak seçtiğimiz için yeni görsellerde sonuç daha kötü olabilir.</p>
+
+    <h3 id="tarayici">Model tarayıcıda nasıl çalışıyor?</h3>
+    <p>Model, farklı ortamlarda çalışabilen ONNX biçiminde. Sayfa açılınca model dosyası iner, <a href="https://onnxruntime.ai/">ONNX Runtime Web</a> onu tarayıcının içinde çalıştırır. Hesap arka planda ayrı bir iş parçacığında yapılır, sayfa donmaz. Sunucu olmadığı için görsel hiçbir yere gitmez, siteyi GitHub Pages'te ücretsiz barındırmak da yeter.</p>
+    <p>Görselin modele eğitimdekiyle aynı biçimde verilmesi önemli. Kısa kenar 440 piksele küçültülür, ortadan 384×384 kesilir, renkler eğitimdeki değerlere göre ölçeklenir. Tarayıcının kendi küçültmesi Python'dakinden farklı olabildiği için bu adımı kendimiz yazdık. 30 görselde iki taraf arasındaki en büyük puan farkı 100 üzerinden 1'in altında kaldı.</p>
+
+    <h3 id="kendin">Kendi bilgisayarında dene</h3>
+    <p>Ekran kartı gerekmez. Önce gerekli paketleri kur ve modeli indir:</p>
+    <pre><code>pip install onnxruntime pillow numpy huggingface_hub
+hf download s-gehring/detectra-openfake model.onnx --local-dir .</code></pre>
+    <p>Sonra bunu <code>dene.py</code> adıyla kaydedip <code>python dene.py foto.jpg</code> diye çalıştır:</p>
+    <pre><code>import sys
+import numpy as np
+import onnxruntime as ort
+from PIL import Image
+
+img = Image.open(sys.argv[1]).convert("RGB")
+w, h = img.size
+k = 440 / min(w, h)
+img = img.resize((int(w * k + 1e-6), int(h * k + 1e-6)), Image.BILINEAR)
+x, y = round((img.width - 384) / 2), round((img.height - 384) / 2)
+img = img.crop((x, y, x + 384, y + 384))
+
+a = np.asarray(img, dtype=np.float32) / 255
+a = (a - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]
+a = a.transpose(2, 0, 1)[None].astype(np.float32)
+
+model = ort.InferenceSession("model.onnx")
+girdi = {"pixel_values": a, "video": np.array([False])}
+logit = model.run(["logits"], girdi)[0].item()
+print(f"Yapay zekâ puanı: {100 / (1 + np.exp(-logit)):.0f}")</code></pre>
+    <p>Sayfanın bütün dosyaları <a href="https://github.com/cagrisahin58/sahte-goruntu-tespiti">GitHub deposunda</a>.</p>
+
+    <h3 id="gelistirme">Nasıl geliştirilir?</h3>
+    <p>Aşağıdakiler henüz yapılmadı; denemeye değer bulduğumuz sıraya göre:</p>
+    <ol>
+      <li>Daha çok ve daha çeşitli veri. Biz 6 bin görsel kullandık, sayfadaki modelin eğitiminde yaklaşık 60 bin OpenFake görseli var. En çok zorlanılan yeni üreticiler ve yanlış suçlanan gerçek fotoğraflar özellikle eklenmeli.</li>
+      <li>Aynı görsele birkaç farklı kesitten bakmak. Şimdi yalnız orta bölüm inceleniyor, kenardaki izler kaçabilir.</li>
+      <li>Smaug ile sayfadaki modeli birleştirmek. Son sınavda ikisinin toplamı 0,973 AUC ve %91 yakalama verdi. Buna sonuçları gördükten sonra baktık ve ilk görsellerde katkısı çok azdı, bu yüzden yeni görsellerle doğrulanmalı. Smaug büyük olduğu için ayrı bir sunucu da ister.</li>
+      <li>Smaug gibi büyük bir modeli LoRA ile yeni üreticilere uyarlamak. Tek ekran kartında LoRA asıl burada anlamlı olur.</li>
+      <li>Dosyanın içindeki kaynak bilgisine de bakmak. Bazı üreticiler görsele C2PA adlı dijital bir etiket ekler. Etiket varsa güçlü ipucudur, yokluğu bir şey kanıtlamaz.</li>
+    </ol>
+
+    <h3 id="dersler">Ne öğrendik?</h3>
+    <ul>
+      <li>Bir modelin kendi sayfasında yazan doğruluk, senin görsellerinde aynı çıkmaz. Önce kendi küçük sınavını hazırla.</li>
+      <li>Son sınav görsellerini en başta ayır ve karar verene kadar bakma. Biz ilk denemelere güvenseydik daha kötü bir birleşimi yayınlayacaktık.</li>
+      <li>Veriyi gözle ve sayarak kontrol et. İlk sınav setimizde yanlış sütunu okuduğumuz için sahte görseller hiç girmemişti; fark edip seti yeniden kurduk.</li>
+      <li>Bu iş bitmez. Her yeni üretici modeli zorlar, sınavın da düzenli yenilenmesi gerekir.</li>
+    </ul>
+  </article>
 </main>
 <script type="module">
 const $ = i => document.getElementById(i), isci = new Worker('./dedektor.js', { type: 'module' });
