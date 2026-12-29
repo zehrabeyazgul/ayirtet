@@ -68,7 +68,7 @@ function goster(d) {
   $('hukum').textContent = { sahte: 'Büyük ihtimalle yapay zekâ', gercek: 'Yapay zekâ izi bulunamadı', kararsiz: 'Kararsız kaldık' }[s];
   $('aciklama').textContent = { sahte: 'Görselde yapay zekâ üretimine benzeyen izler var.', gercek: 'Görsel gerçek fotoğraflara benziyor.', kararsiz: 'Bazı izler var ama bir şey söylemeye yetmiyor.' }[s];
   $('dolu').style.cssText = `width:${Math.max(2, p * 100)}%;background:var(--${s})`;
-  $('ayrinti').textContent = `Yapay zekâ puanı: 100 üzerinden ${Math.round(p * 100)}. Boyut ${d.width}×${d.height}, süre ${(d.sure / 1000).toFixed(1)} sn.`;
+  $('ayrinti').textContent = `Yapay zekâ puanı: 100 üzerinden ${Math.floor(p * 100)}. Boyut ${d.width}×${d.height}, süre ${(d.sure / 1000).toFixed(1)} sn.`;
 }
 function al(f) {
   if (!f) return; no++; URL.revokeObjectURL(url); url = URL.createObjectURL(f);
