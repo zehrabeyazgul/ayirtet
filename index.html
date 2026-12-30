@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gerçek mi, yapay zekâ mı?</title>
-<style>
+:root{--zemin:#f3f0ff;--cizgi:#c9bdf5;--vurgu:#6d3df5}
+@media (prefers-color-scheme:dark){:root{--zemin:#14102a;--kart:#201a3d;--cizgi:#453a75;--vurgu:#a98bff}}
+body{background:linear-gradient(160deg,var(--zemin),var(--kart)) fixed}
+h1{background:linear-gradient(90deg,#6d3df5,#e0447c,#f08a24);-webkit-background-clip:text;background-clip:text;color:transparent}
+#alan{border-color:var(--vurgu);transition:transform .2s,box-shadow .2s}
+#alan:hover,#alan.ustunde{transform:translateY(-3px);box-shadow:0 12px 30px #6d3df540}
+#sonuc{box-shadow:0 10px 30px #0002}
+@media (prefers-reduced-motion:reduce){#alan{transition:none}#alan:hover,#alan.ustunde{transform:none}}  <style>
 :root{--zemin:#f4f6f5;--kart:#fff;--yazi:#17211d;--soluk:#5b6963;--cizgi:#cfd8d3;--vurgu:#0b6b50;--sahte:#b3361b;--kararsiz:#8a6100;--gercek:#0b6b50}
 @media (prefers-color-scheme:dark){:root{--zemin:#111715;--kart:#1a2320;--yazi:#e7eeea;--soluk:#9aaaa3;--cizgi:#34423c;--vurgu:#5cc7a1;--sahte:#ff8a6b;--kararsiz:#e6b84d;--gercek:#5cc7a1}}
 *{box-sizing:border-box}
