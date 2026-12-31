@@ -1,6 +1,6 @@
 # Gerçek mi, yapay zekâ mı?
 
-Yüklenen görselin yapay zekâ ile üretilmiş olma ihtimalini tahmin eden, ücretsiz ve sunucusuz bir sayfa: https://zehrabeyazgul.github.io/sahte-goruntu-tespiti/
+Yüklenen görselin yapay zekâ ile üretilmiş olma ihtimalini tahmin eden, ücretsiz ve sunucusuz bir sayfa: https://zehrabeyazgul.github.io/ayirtet/
 
 Model tarayıcının içinde çalışır, görsel hiçbir yere gönderilmez. İlk açılışta yaklaşık 40 MB'lık model iner.
 
