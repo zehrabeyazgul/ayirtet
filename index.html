@@ -9,10 +9,10 @@
 :root {
   color-scheme: dark;
   --zemin: #090d1b;
-  --kart: #131b30;
+  --kart: #11182b;
   --yazi: #eef2ff;
   --soluk: #aab7d2;
-  --cizgi: #303b59;
+  --cizgi: #293652;
   --vurgu: #27dafa;
   --mor: #a36bff;
   --pembe: #ed4bbb;
@@ -34,8 +34,8 @@ body {
   color: var(--yazi);
   font: 17px/1.65 system-ui, "Segoe UI", sans-serif;
   background:
-    radial-gradient(ellipse at 90% 10%, #78297840, transparent 38%),
-    radial-gradient(ellipse at 5% 0%, #08779830, transparent 36%),
+    radial-gradient(ellipse at 85% 160px, #61236538, transparent 460px),
+    radial-gradient(ellipse at 8% 40px, #08779820, transparent 500px),
     var(--zemin);
   background-attachment: fixed;
 }
@@ -46,46 +46,69 @@ body::before {
   top: 0;
   left: 0;
   right: 0;
-  height: 560px;
+  height: 550px;
   pointer-events: none;
   background-image:
-    linear-gradient(#303b5940 1px, transparent 1px),
-    linear-gradient(90deg, #303b5940 1px, transparent 1px);
+    linear-gradient(var(--cizgi) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cizgi) 1px, transparent 1px);
   background-size: 42px 42px;
-  mask-image: linear-gradient(black, transparent);
+  opacity: .23;
+  mask-image: linear-gradient(#000, transparent);
 }
 
 main {
   position: relative;
   width: min(1080px, calc(100% - 40px));
   margin: auto;
-  padding: 0 0 64px;
+  padding: 0 0 65px;
 }
 
-main::before {
-  content: "✦  Ayırt Et";
-  display: block;
+.site-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(1080px, calc(100% - 40px));
+  margin: auto;
   padding: 16px 0;
-  border-bottom: 1px solid var(--cizgi);
-  color: var(--vurgu);
   font-size: 25px;
   font-weight: 800;
-  letter-spacing: -1px;
-  text-shadow: 0 0 20px #27dafa55;
+  letter-spacing: -.045em;
+}
+
+.site-brand svg {
+  width: 34px;
+  height: 34px;
+  color: var(--vurgu);
+}
+
+.brand-line {
+  border-bottom: 1px solid var(--cizgi);
+  background: #0b1020;
+}
+
+.hero-art {
+  position: absolute;
+  right: 1%;
+  top: 30px;
+  width: 34%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px #816bff66);
 }
 
 h1 {
-  font-size: clamp(40px, 6.5vw, 80px);
-  line-height: 1.06;
-  letter-spacing: -0.055em;
-  font-weight: 850;
-  margin: 40px 0 20px;
-  max-width: 850px;
+  max-width: 68%;
+  font-size: clamp(40px, 5.8vw, 76px);
+  line-height: 1.07;
+  letter-spacing: -.055em;
+  margin: 36px 0 16px;
+  font-weight: 800;
   background: linear-gradient(
     110deg,
     var(--vurgu),
-    #648cff 43%,
-    var(--mor) 72%,
+    #7184ff 54%,
+    var(--mor) 82%,
     var(--pembe)
   );
   background-clip: text;
@@ -97,55 +120,55 @@ p {
   margin: 0 0 14px;
 }
 
+main > p.soluk {
+  max-width: 69%;
+  font-size: 19px;
+}
+
 .soluk {
   color: var(--soluk);
 }
 
-main > p.soluk {
-  max-width: 800px;
-  font-size: 19px;
-}
-
 a {
   color: var(--vurgu);
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--mor);
+  color: #b89aff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vurgu);
+  outline-offset: 4px;
 }
 
 #alan {
   display: block;
-  position: relative;
-  margin: 30px 0 14px;
-  padding: 48px 20px;
+  margin: 28px 0 12px;
+  padding: 42px 20px;
   text-align: center;
   cursor: pointer;
-  border: 2px dashed #56678e;
-  border-radius: 22px;
+  border: 2px dashed #53638c;
+  border-radius: 20px;
   background:
-    radial-gradient(ellipse at top, #7043ba30, transparent 75%),
+    radial-gradient(ellipse at top, #4e45a22e, transparent 70%),
     var(--kart);
-  transition:
-    border-color .2s,
-    box-shadow .2s,
-    transform .2s;
+  transition: border-color .2s, box-shadow .2s;
 }
 
 #alan:hover,
 #alan.ustunde,
 #alan:focus-within {
   border-color: var(--vurgu);
-  box-shadow: 0 0 30px #27dafa25;
-  transform: translateY(-2px);
+  box-shadow: 0 0 28px #27dafa22;
 }
 
 #alan b {
   display: block;
-  font-size: 25px;
+  font-size: 23px;
+  margin-bottom: 4px;
   color: var(--vurgu);
-  margin-bottom: 6px;
 }
 
 #dosya {
@@ -161,13 +184,17 @@ a:hover {
   color: var(--soluk);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 #sonuc {
   background: var(--kart);
   border: 1px solid var(--cizgi);
   border-radius: 20px;
   overflow: hidden;
   margin-top: 16px;
-  box-shadow: 0 14px 38px #0005;
+  box-shadow: 0 14px 38px #0004;
 }
 
 #onizleme {
@@ -183,10 +210,10 @@ a:hover {
 }
 
 #hukum {
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 750;
   line-height: 1.25;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 
 .sahte {
@@ -229,16 +256,64 @@ a:hover {
   margin: 14px 0 0;
 }
 
+/* RAPOR KARTLARI */
+
+.rapor-ozet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.rapor-kutu {
+  background: #19223a;
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.rapor-etiket {
+  display: block;
+  color: var(--soluk);
+  font-size: 14px;
+}
+
+.rapor-deger {
+  display: block;
+  font-size: clamp(24px, 4vw, 38px);
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--vurgu);
+}
+
+#riskDeger.sahte {
+  color: var(--sahte);
+}
+
+#riskDeger.kararsiz {
+  color: var(--kararsiz);
+}
+
+#riskDeger.gercek {
+  color: var(--gercek);
+}
+
+.rapor-not {
+  font-size: 14px;
+  color: var(--soluk);
+  margin-top: 12px;
+}
+
 section {
   margin-top: 30px;
-  padding: 24px 28px;
+  padding: 22px 26px;
   background: var(--kart);
   border: 1px solid var(--cizgi);
   border-radius: 18px;
 }
 
 h2 {
-  font-size: clamp(23px, 3.2vw, 36px);
+  font-size: clamp(23px, 3vw, 34px);
   line-height: 1.22;
   letter-spacing: -.035em;
   margin: 0 0 12px;
@@ -251,12 +326,14 @@ h2 {
 }
 
 .buyuk {
-  font-size: clamp(30px, 4.5vw, 48px);
+  font-size: clamp(30px, 4vw, 48px);
   line-height: 1.15;
+  letter-spacing: -.045em;
+  color: var(--yazi);
 }
 
 h3 {
-  font-size: clamp(20px, 2.5vw, 28px);
+  font-size: clamp(20px, 2.4vw, 27px);
   line-height: 1.3;
   letter-spacing: -.025em;
   color: #b9a0ff;
@@ -284,12 +361,11 @@ nav {
 
 nav a {
   display: inline-block;
-  padding: 8px 14px;
+  padding: 7px 13px;
   border: 1px solid var(--cizgi);
   border-radius: 99px;
   background: var(--kart);
   text-decoration: none;
-  transition: border-color .2s;
 }
 
 nav a:hover {
@@ -316,6 +392,7 @@ td {
   padding: 10px 14px;
   border-bottom: 1px solid var(--cizgi);
   vertical-align: top;
+  font-variant-numeric: tabular-nums;
 }
 
 th {
@@ -333,7 +410,7 @@ pre {
   background: #10172a;
   border: 1px solid var(--cizgi);
   border-radius: 13px;
-  padding: 18px;
+  padding: 17px;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -344,27 +421,30 @@ code {
   color: #b6c8ff;
 }
 
-:focus-visible {
-  outline: 2px solid var(--vurgu);
-  outline-offset: 4px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
 @media (max-width: 700px) {
-  main {
+  main,
+  .site-brand {
     width: calc(100% - 28px);
   }
 
   h1 {
-    margin-top: 26px;
-    font-size: clamp(38px, 10vw, 58px);
+    max-width: 100%;
+    margin-top: 24px;
+    font-size: clamp(38px, 9vw, 58px);
   }
 
   main > p.soluk {
+    max-width: 100%;
     font-size: 17px;
+  }
+
+  .hero-art {
+    position: relative;
+    display: block;
+    top: auto;
+    right: auto;
+    width: 56%;
+    margin: 12px auto 0;
   }
 
   section {
@@ -372,12 +452,18 @@ code {
   }
 
   #alan {
-    padding: 32px 14px;
+    padding: 30px 14px;
   }
 
   th,
   td {
     padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rapor-ozet {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -395,43 +481,121 @@ code {
 </head>
 
 <body>
+
+<div class="brand-line">
+  <div class="site-brand">
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="15" cy="15" r="10"
+        stroke="currentColor" stroke-width="3"/>
+      <path d="m22 22 10 10"
+        stroke="currentColor" stroke-width="3"
+        stroke-linecap="round"/>
+      <path d="M8 15h4l2-5 3 10 2-5h4"
+        stroke="#ed4bbb" stroke-width="2"
+        stroke-linejoin="round"/>
+    </svg>
+    Ayırt Et
+  </div>
+</div>
+
 <main>
+
+  <svg class="hero-art"
+    viewBox="0 0 440 180"
+    fill="none"
+    aria-hidden="true">
+
+    <path
+      d="M8 90C47 72 75 108 108 90S165 20 205 64 260 159 310 107 375 70 432 90"
+      stroke="#27dafa"
+      stroke-width="3"
+      stroke-linecap="round"/>
+
+    <path
+      d="M8 90C47 108 74 73 106 90S162 165 207 112 269 5 315 63 383 112 432 90"
+      stroke="#ed4bbb"
+      stroke-width="3"
+      stroke-linecap="round"/>
+
+    <path
+      d="M8 90C57 86 83 108 116 81S171 22 214 94 278 167 317 98 385 70 432 90"
+      stroke="#a36bff"
+      stroke-width="2.5"
+      stroke-linecap="round"/>
+  </svg>
 
   <h1>Gerçek mi, yapay zekâ mı?</h1>
 
   <p class="soluk">
-    Bir görsel yükleyin, yapay zekâ ile üretilmiş olma ihtimalini söyleyelim.
-    Görsel bilgisayarınızdan çıkmaz, inceleme tarayıcınızda yapılır.
+    Bir görsel yükleyin, yapay zekâ ile üretilmiş olma ihtimalini
+    söyleyelim. Görsel bilgisayarınızdan çıkmaz, inceleme
+    tarayıcınızda yapılır.
     <a href="#rehber">Bunu nasıl yaptık?</a>
   </p>
 
   <label id="alan">
     <input id="dosya" type="file" accept="image/*">
     <b>Görsel seçin</b>
-    <span class="soluk">ya da buraya sürükleyin, Ctrl+V ile yapıştırın</span>
+    <span class="soluk">
+      ya da buraya sürükleyin, Ctrl+V ile yapıştırın
+    </span>
   </label>
 
   <div id="durum" role="status">Model hazırlanıyor…</div>
 
+  <!-- ANALİZ SONUÇ RAPORU -->
+
   <div id="sonuc" hidden>
+
     <img id="onizleme" alt="Yüklediğiniz görsel">
 
     <div class="ic" aria-live="polite">
+
       <p id="hukum"></p>
       <p id="aciklama" class="soluk"></p>
 
-      <div id="olcek">
+      <div id="olcek" hidden>
+
+        <div class="rapor-ozet">
+
+          <div class="rapor-kutu">
+            <span class="rapor-etiket">
+              Yapay zekâ model skoru
+            </span>
+            <strong class="rapor-deger" id="skorDeger">
+              —
+            </strong>
+          </div>
+
+          <div class="rapor-kutu">
+            <span class="rapor-etiket">
+              Risk düzeyi
+            </span>
+            <strong class="rapor-deger" id="riskDeger">
+              —
+            </strong>
+          </div>
+
+        </div>
+
         <div class="cubuk">
           <div id="dolu"></div>
         </div>
 
         <div class="uclar">
-          <span>Gerçek</span>
-          <span>Yapay zekâ</span>
+          <span>Gerçek yönü</span>
+          <span>Yapay zekâ yönü</span>
         </div>
+
+        <p class="rapor-not">
+          Skor modelin tahminidir. Risk düzeyi mevcut model
+          eşiklerine göre belirlenir. Sonuç kesin kanıt değildir.
+        </p>
+
       </div>
 
       <p id="ayrinti" class="soluk"></p>
+
     </div>
   </div>
 
@@ -439,14 +603,16 @@ code {
     <h2>Sonucu nasıl okumalı?</h2>
 
     <p>
-      Bu bir tahmindir, kanıt değildir. Araç gerçek bir fotoğrafı yanlışlıkla
-      suçlayabilir, iyi yapılmış bir yapay görseli de kaçırabilir.
-      Tek başına bu sonuca bakarak kimse hakkında karar vermeyin.
+      Bu bir tahmindir, kanıt değildir. Araç gerçek bir fotoğrafı
+      yanlışlıkla suçlayabilir, iyi yapılmış bir yapay görseli
+      de kaçırabilir. Tek başına bu sonuca bakarak kimse hakkında
+      karar vermeyin.
     </p>
 
     <p class="soluk">
-      Küçük, bulanık ya da defalarca paylaşılmış görsellerde ve yalnız bir
-      köşesi değiştirilmiş fotoğraflarda sonuç daha az güvenilirdir.
+      Küçük, bulanık ya da defalarca paylaşılmış görsellerde ve
+      yalnız bir köşesi değiştirilmiş fotoğraflarda sonuç daha
+      az güvenilirdir.
     </p>
 
     <p class="soluk" id="kunye"></p>
@@ -458,15 +624,16 @@ code {
 
     <p>
       Bu bölüm, sayfanın arkasındaki işi baştan sona anlatır:
-      hangi modelleri denedik, neyi eğittik, ne işe yaramadı ve benzerini
-      yapmak isteyen nereden başlamalı. Çalışma 29 Aralık 2026'da yapıldı.
+      hangi modelleri denedik, neyi eğittik, ne işe yaramadı
+      ve benzerini yapmak isteyen nereden başlamalı.
+      Çalışma 29 Aralık 2026'da yapıldı.
     </p>
 
     <p>
       Özetle: Hazır modelleri aynı görsellerle yarıştırdık,
-      tarayıcıda çalışacak kadar küçük olanlar arasından en iyisini seçtik.
-      Sonra daha iyisini eğitmeyi denedik. Bizim modelimiz son sınavı
-      geçemedi, bu yüzden sayfada hazır model çalışıyor.
+      tarayıcıda çalışacak kadar küçük olanlar arasından en iyisini
+      seçtik. Sonra daha iyisini eğitmeyi denedik. Bizim modelimiz
+      son sınavı geçemedi, bu yüzden sayfada hazır model çalışıyor.
     </p>
 
     <nav aria-label="Rehber başlıkları">
@@ -488,10 +655,10 @@ code {
       <a href="https://huggingface.co/s-gehring/detectra-openfake">
         detectra-openfake
       </a>
-      çalışıyor. Modeli biz eğitmedik, Hugging Face'ten hazır aldık.
-      Yapısı ViT-S/16: Görseli 384×384 piksele getirip 16×16'lık karelere
-      bölen, kareler arasındaki ilişkiye bakarak tek bir puan üreten
-      küçük bir görüntü modeli.
+      çalışıyor. Modeli biz eğitmedik, Hugging Face'ten hazır
+      aldık. Yapısı ViT-S/16: Görseli 384×384 piksele getirip
+      16×16'lık karelere bölen, kareler arasındaki ilişkiye
+      bakarak tek bir puan üreten küçük bir görüntü modeli.
     </p>
 
     <p>Modelin geçmişi üç adımlı bir ön eğitim zinciri:</p>
@@ -501,7 +668,8 @@ code {
         <a href="https://huggingface.co/OwensLab/commfor-model-384">
           Community Forensics
         </a>
-        ekibi, ViT-S modelini gerçek ve yapay görselleri ayırmak için eğitti.
+        ekibi, ViT-S modelini gerçek ve yapay görselleri
+        ayırmak için eğitti.
       </li>
 
       <li>
@@ -516,53 +684,59 @@ code {
         <a href="https://huggingface.co/datasets/ComplexDataLab/OpenFake">
           OpenFake
         </a>
-        veri setinden yaklaşık 60 bin görsel ve ek görsellerle 3 tur daha
-        eğitti, sonra 8 bite sıkıştırdı. Dosya bu sayede 40 MB.
+        veri setinden yaklaşık 60 bin görsel ve ek görsellerle
+        3 tur daha eğitti, sonra 8 bite sıkıştırdı.
+        Dosya bu sayede 40 MB.
       </li>
     </ol>
 
     <h3 id="altyapi">Altyapımız neydi?</h3>
 
     <p>
-      İşler, 16 GB bellekli tek bir RTX 5060 Ti ekran kartı olan ikinci
-      bir bilgisayarda yürüdü. Ona ağ üzerinden komut satırıyla (SSH)
-      bağlandık. Üzerinde Windows, onun içinde Linux (WSL, Ubuntu 22.04)
-      vardı. Her denemeyi Docker kaplarında çalıştırdık. Kap, bir programı
-      kendi kütüphaneleriyle kapalı bir kutuda çalıştırır; böylece birbirine
-      uymayan kütüphane sürümleri çakışmaz.
+      İşler, 16 GB bellekli tek bir RTX 5060 Ti ekran kartı olan
+      ikinci bir bilgisayarda yürüdü. Ona ağ üzerinden komut
+      satırıyla (SSH) bağlandık. Üzerinde Windows, onun içinde
+      Linux (WSL, Ubuntu 22.04) vardı. Her denemeyi Docker
+      kaplarında çalıştırdık. Kap, bir programı kendi
+      kütüphaneleriyle kapalı bir kutuda çalıştırır; böylece
+      birbirine uymayan kütüphane sürümleri çakışmaz.
     </p>
 
     <p>
-      Kullandığımız başlıca araçlar: Python, PyTorch, timm (görüntü
-      modelleri), transformers, scikit-learn (ölçüm), ONNX Runtime
-      (modeli tarayıcıya taşıma). Modelleri ve veri setlerini Hugging
-      Face'ten indirdik. Veri setlerinin tamamı çok büyük olduğu için
-      yalnız ihtiyacımız olan parçaları çektik.
+      Kullandığımız başlıca araçlar: Python, PyTorch, timm
+      (görüntü modelleri), transformers, scikit-learn (ölçüm),
+      ONNX Runtime (modeli tarayıcıya taşıma). Modelleri ve
+      veri setlerini Hugging Face'ten indirdik. Veri setlerinin
+      tamamı çok büyük olduğu için yalnız ihtiyacımız olan
+      parçaları çektik.
     </p>
 
     <h3 id="secim">Modeli nasıl seçtik?</h3>
 
     <p>
-      Önce GitHub'daki hazır projeleri denedik. Çalıştırabildiğimiz beş
-      genel amaçlı projenin hiçbiri güncel görsellerde yazı turadan
-      belirgin biçimde iyi değildi (AUC 0,45-0,57). Bunların üçü CIFAKE
-      adlı veri setiyle eğitilmişti ve kendi setlerinde %91-94 doğruydu.
-      CIFAKE yalnız 32×32 piksellik resimlerden ve tek bir eski
-      üreticiden oluşuyor; model bugünün görsellerini hiç görmemiş oluyor.
+      Önce GitHub'daki hazır projeleri denedik. Çalıştırabildiğimiz
+      beş genel amaçlı projenin hiçbiri güncel görsellerde yazı
+      turadan belirgin biçimde iyi değildi (AUC 0,45-0,57).
+      Bunların üçü CIFAKE adlı veri setiyle eğitilmişti ve kendi
+      setlerinde %91-94 doğruydu. CIFAKE yalnız 32×32 piksellik
+      resimlerden ve tek bir eski üreticiden oluşuyor; model
+      bugünün görsellerini hiç görmemiş oluyor.
     </p>
 
     <p>
       Sonra Hugging Face'teki 12 modeli aynı 849 güncel görselle
-      sınadık (426 gerçek, 423 sahte). Bütün görselleri aynı boyut sınırına
-      küçültüp aynı kalitede JPEG olarak kaydettik. Yoksa model sahteliği
-      değil, dosya türünü öğrenmiş olabilir.
+      sınadık (426 gerçek, 423 sahte). Bütün görselleri aynı
+      boyut sınırına küçültüp aynı kalitede JPEG olarak
+      kaydettik. Yoksa model sahteliği değil, dosya türünü
+      öğrenmiş olabilir.
     </p>
 
     <p>
-      AUC, modele biri gerçek biri sahte iki görsel verildiğinde sahteye
-      daha yüksek puan verme ihtimalidir; 0,50 yazı tura, 1,00 kusursuz.
-      Yakalama, gerçek fotoğrafların yaklaşık %5'i yanlış suçlanırken
-      bulunan sahtelerin oranıdır. Öne çıkan beş model:
+      AUC, modele biri gerçek biri sahte iki görsel verildiğinde
+      sahteye daha yüksek puan verme ihtimalidir; 0,50 yazı
+      tura, 1,00 kusursuz. Yakalama, gerçek fotoğrafların
+      yaklaşık %5'i yanlış suçlanırken bulunan sahtelerin
+      oranıdır. Öne çıkan beş model:
     </p>
 
     <div class="tablo">
@@ -616,30 +790,33 @@ code {
     </div>
 
     <p>
-      Smaug daha başarılıydı ama 878 MB'ı ziyaretçinin tarayıcısına
-      indirtmek olmazdı. detectra-openfake ona yakın sonuç verip
-      40 MB yer kapladığı için seçildi. Bir not: Bu model OpenFake ile
-      eğitildi ve sınama görsellerinin bir bölümü OpenFake'in sınav
-      kısmından geliyordu, yani burada biraz avantajlı olabilir.
+      Smaug daha başarılıydı ama 878 MB'ı ziyaretçinin
+      tarayıcısına indirtmek olmazdı. detectra-openfake ona
+      yakın sonuç verip 40 MB yer kapladığı için seçildi.
+      Bir not: Bu model OpenFake ile eğitildi ve sınama
+      görsellerinin bir bölümü OpenFake'in sınav kısmından
+      geliyordu, yani burada biraz avantajlı olabilir.
     </p>
 
     <h3 id="egitim">Kendi eğitim denememiz</h3>
 
     <p>
-      Sıfırdan başlamadık ve LoRA kullanmadık. Ön eğitimli Detectra
-      modelini aldık ve bütün katmanlarını yeni görsellerle eğitmeye
-      devam ettik; buna tam ince ayar denir. LoRA, büyük bir modelin
-      ağırlıklarını dondurup yanına küçük eğitilebilir parçalar ekleyen
-      yöntemdir ve bellek yetmediğinde işe yarar. Bizim modelimiz
-      yaklaşık 22 milyon ağırlıkla küçük olduğundan tamamı ekran
-      kartına rahatça sığdı.
+      Sıfırdan başlamadık ve LoRA kullanmadık. Ön eğitimli
+      Detectra modelini aldık ve bütün katmanlarını yeni
+      görsellerle eğitmeye devam ettik; buna tam ince ayar
+      denir. LoRA, büyük bir modelin ağırlıklarını dondurup
+      yanına küçük eğitilebilir parçalar ekleyen yöntemdir
+      ve bellek yetmediğinde işe yarar. Bizim modelimiz
+      yaklaşık 22 milyon ağırlıkla küçük olduğundan tamamı
+      ekran kartına rahatça sığdı.
     </p>
 
     <p>
-      Eğitimde 6174 görsel (3223 gerçek, 2951 sahte), ara kontrolde
-      946 görsel kullandık. Kaynaklar OpenFake, onun Reddit eki ve
-      Tiny-GenImage'dı. Sınama görselleriyle aynı ya da çok benzer
-      olanları, görsellerin parmak izlerini karşılaştırarak ayıkladık.
+      Eğitimde 6174 görsel (3223 gerçek, 2951 sahte),
+      ara kontrolde 946 görsel kullandık. Kaynaklar OpenFake,
+      onun Reddit eki ve Tiny-GenImage'dı. Sınama görselleriyle
+      aynı ya da çok benzer olanları, görsellerin parmak izlerini
+      karşılaştırarak ayıkladık.
     </p>
 
     <div class="tablo">
@@ -663,7 +840,8 @@ code {
           <tr>
             <th>Öğrenme hızı</th>
             <td>
-              0,00006; girişe yakın katmanlarda kademeli olarak daha düşük
+              0,00006; girişe yakın katmanlarda kademeli
+              olarak daha düşük
             </td>
           </tr>
 
@@ -681,26 +859,28 @@ code {
     </div>
 
     <p>
-      İnternetteki görseller küçültülüp tekrar tekrar kaydedildiği için
-      eğitim görsellerini rastgele küçülttük, JPEG ve WebP ile
-      sıkıştırdık, bazılarını hafifçe bulanıklaştırdık, kırptık ve aynaladık.
+      İnternetteki görseller küçültülüp tekrar tekrar
+      kaydedildiği için eğitim görsellerini rastgele
+      küçülttük, JPEG ve WebP ile sıkıştırdık, bazılarını
+      hafifçe bulanıklaştırdık, kırptık ve aynaladık.
     </p>
 
     <p>
-      İki yol denedik. Birincisinde model yalnız doğru etiketlerden
-      öğrendi. İkincisinde büyük model Smaug'un verdiği puanları da
-      öğretmen olarak kullandı; buna bilgi damıtma denir. Ara kontrolde
-      AUC 0,828'den sırasıyla 0,962'ye ve 0,957'ye çıktı.
+      İki yol denedik. Birincisinde model yalnız doğru
+      etiketlerden öğrendi. İkincisinde büyük model Smaug'un
+      verdiği puanları da öğretmen olarak kullandı; buna
+      bilgi damıtma denir. Ara kontrolde AUC 0,828'den
+      sırasıyla 0,962'ye ve 0,957'ye çıktı.
       Yani öğretmen eklemek fayda getirmedi.
     </p>
 
     <h3 id="sinav">Son sınav ve sonuç</h3>
 
     <p>
-      Ara kontrol iyi görünüyordu ama asıl soru, modelin hiç görmediği
-      bir kaynakta ne yapacağıydı. Bunun için So-Fake-OOD setinden,
-      önceki hiçbir kararda kullanmadığımız 1085 görsel ayırdık
-      (418 gerçek, 15 üreticiden 667 sahte).
+      Ara kontrol iyi görünüyordu ama asıl soru, modelin
+      hiç görmediği bir kaynakta ne yapacağıydı. Bunun için
+      So-Fake-OOD setinden, önceki hiçbir kararda kullanmadığımız
+      1085 görsel ayırdık (418 gerçek, 15 üreticiden 667 sahte).
     </p>
 
     <div class="tablo">
@@ -742,45 +922,50 @@ code {
     </div>
 
     <p>
-      Bizim model tanıdığı kaynaklarda iyi, yabancı kaynakta zayıf kaldı.
-      Bu yüzden sayfaya koymadık. En olası neden eğitim verimizin azlığı
-      ve kaynak çeşidinin darlığı, ama bunu ayrıca sınamadık.
+      Bizim model tanıdığı kaynaklarda iyi, yabancı kaynakta
+      zayıf kaldı. Bu yüzden sayfaya koymadık. En olası neden
+      eğitim verimizin azlığı ve kaynak çeşidinin darlığı,
+      ama bunu ayrıca sınamadık.
     </p>
 
     <p>
-      Sayfa, puan 95 ve üzerindeyse "yapay zekâ", 40 ve altındaysa
-      "iz bulunamadı", arasında "kararsız" der. Bu ayarla son sınavda
-      sahtelerin %82'sine "yapay zekâ" dedi, gerçek fotoğrafların %5'ini
-      yanlış suçladı. İlk 849 görselde aynı ayar sahtelerin %68'ini
-      yakalıyordu. 95 sınırını son sınava bakarak seçtiğimiz için yeni
-      görsellerde sonuç daha kötü olabilir.
+      Sayfa, puan 95 ve üzerindeyse "yapay zekâ",
+      40 ve altındaysa "iz bulunamadı", arasında
+      "kararsız" der. Bu ayarla son sınavda sahtelerin
+      %82'sine "yapay zekâ" dedi, gerçek fotoğrafların
+      %5'ini yanlış suçladı. İlk 849 görselde aynı ayar
+      sahtelerin %68'ini yakalıyordu. 95 sınırını son sınava
+      bakarak seçtiğimiz için yeni görsellerde sonuç daha
+      kötü olabilir.
     </p>
 
     <h3 id="tarayici">Model tarayıcıda nasıl çalışıyor?</h3>
 
     <p>
-      Model, farklı ortamlarda çalışabilen ONNX biçiminde. Sayfa açılınca
-      model dosyası iner,
+      Model, farklı ortamlarda çalışabilen ONNX biçiminde.
+      Sayfa açılınca model dosyası iner,
       <a href="https://onnxruntime.ai/">ONNX Runtime Web</a>
-      onu tarayıcının içinde çalıştırır. Hesap arka planda ayrı bir iş
-      parçacığında yapılır, sayfa donmaz. Sunucu olmadığı için görsel
-      hiçbir yere gitmez, siteyi GitHub Pages'te ücretsiz barındırmak
-      da yeter.
+      onu tarayıcının içinde çalıştırır. Hesap arka planda
+      ayrı bir iş parçacığında yapılır, sayfa donmaz.
+      Sunucu olmadığı için görsel hiçbir yere gitmez, siteyi
+      GitHub Pages'te ücretsiz barındırmak da yeter.
     </p>
 
     <p>
-      Görselin modele eğitimdekiyle aynı biçimde verilmesi önemli.
-      Kısa kenar 440 piksele küçültülür, ortadan 384×384 kesilir,
-      renkler eğitimdeki değerlere göre ölçeklenir. Tarayıcının kendi
-      küçültmesi Python'dakinden farklı olabildiği için bu adımı
-      kendimiz yazdık. 30 görselde iki taraf arasındaki en büyük
-      puan farkı 100 üzerinden 1'in altında kaldı.
+      Görselin modele eğitimdekiyle aynı biçimde verilmesi
+      önemli. Kısa kenar 440 piksele küçültülür, ortadan
+      384×384 kesilir, renkler eğitimdeki değerlere göre
+      ölçeklenir. Tarayıcının kendi küçültmesi Python'dakinden
+      farklı olabildiği için bu adımı kendimiz yazdık.
+      30 görselde iki taraf arasındaki en büyük puan farkı
+      100 üzerinden 1'in altında kaldı.
     </p>
 
     <h3 id="kendin">Kendi bilgisayarında dene</h3>
 
     <p>
-      Ekran kartı gerekmez. Önce gerekli paketleri kur ve modeli indir:
+      Ekran kartı gerekmez. Önce gerekli paketleri kur
+      ve modeli indir:
     </p>
 
     <pre><code>pip install onnxruntime pillow numpy huggingface_hub
@@ -814,7 +999,7 @@ print(f"Yapay zekâ puanı: {100 / (1 + np.exp(-logit)):.0f}")</code></pre>
 
     <p>
       Sayfanın bütün dosyaları
-      <a href="https://github.com/cagrisahin58/sahte-goruntu-tespiti">
+      <a href="https://github.com/zehrabeyazgul/sahte-goruntu-tespiti">
         GitHub deposunda
       </a>.
     </p>
@@ -822,39 +1007,45 @@ print(f"Yapay zekâ puanı: {100 / (1 + np.exp(-logit)):.0f}")</code></pre>
     <h3 id="gelistirme">Nasıl geliştirilir?</h3>
 
     <p>
-      Aşağıdakiler henüz yapılmadı; denemeye değer bulduğumuz sıraya göre:
+      Aşağıdakiler henüz yapılmadı; denemeye değer bulduğumuz
+      sıraya göre:
     </p>
 
     <ol>
       <li>
-        Daha çok ve daha çeşitli veri. Biz 6 bin görsel kullandık,
-        sayfadaki modelin eğitiminde yaklaşık 60 bin OpenFake görseli
-        var. En çok zorlanılan yeni üreticiler ve yanlış suçlanan gerçek
-        fotoğraflar özellikle eklenmeli.
+        Daha çok ve daha çeşitli veri. Biz 6 bin görsel
+        kullandık, sayfadaki modelin eğitiminde yaklaşık
+        60 bin OpenFake görseli var. En çok zorlanılan yeni
+        üreticiler ve yanlış suçlanan gerçek fotoğraflar
+        özellikle eklenmeli.
       </li>
 
       <li>
-        Aynı görsele birkaç farklı kesitten bakmak. Şimdi yalnız
-        orta bölüm inceleniyor, kenardaki izler kaçabilir.
+        Aynı görsele birkaç farklı kesitten bakmak.
+        Şimdi yalnız orta bölüm inceleniyor,
+        kenardaki izler kaçabilir.
       </li>
 
       <li>
-        Smaug ile sayfadaki modeli birleştirmek. Son sınavda ikisinin
-        toplamı 0,973 AUC ve %91 yakalama verdi. Buna sonuçları gördükten
-        sonra baktık ve ilk görsellerde katkısı çok azdı, bu yüzden yeni
-        görsellerle doğrulanmalı. Smaug büyük olduğu için ayrı bir
-        sunucu da ister.
+        Smaug ile sayfadaki modeli birleştirmek.
+        Son sınavda ikisinin toplamı 0,973 AUC ve %91
+        yakalama verdi. Buna sonuçları gördükten sonra
+        baktık ve ilk görsellerde katkısı çok azdı,
+        bu yüzden yeni görsellerle doğrulanmalı.
+        Smaug büyük olduğu için ayrı bir sunucu da ister.
       </li>
 
       <li>
-        Smaug gibi büyük bir modeli LoRA ile yeni üreticilere uyarlamak.
-        Tek ekran kartında LoRA asıl burada anlamlı olur.
+        Smaug gibi büyük bir modeli LoRA ile yeni
+        üreticilere uyarlamak. Tek ekran kartında LoRA
+        asıl burada anlamlı olur.
       </li>
 
       <li>
-        Dosyanın içindeki kaynak bilgisine de bakmak. Bazı üreticiler
-        görsele C2PA adlı dijital bir etiket ekler. Etiket varsa güçlü
-        ipucudur, yokluğu bir şey kanıtlamaz.
+        Dosyanın içindeki kaynak bilgisine de bakmak.
+        Bazı üreticiler görsele C2PA adlı dijital bir
+        etiket ekler. Etiket varsa güçlü ipucudur,
+        yokluğu bir şey kanıtlamaz.
       </li>
     </ol>
 
@@ -862,24 +1053,27 @@ print(f"Yapay zekâ puanı: {100 / (1 + np.exp(-logit)):.0f}")</code></pre>
 
     <ul>
       <li>
-        Bir modelin kendi sayfasında yazan doğruluk, senin görsellerinde
-        aynı çıkmaz. Önce kendi küçük sınavını hazırla.
+        Bir modelin kendi sayfasında yazan doğruluk,
+        senin görsellerinde aynı çıkmaz.
+        Önce kendi küçük sınavını hazırla.
       </li>
 
       <li>
-        Son sınav görsellerini en başta ayır ve karar verene kadar bakma.
-        Biz ilk denemelere güvenseydik daha kötü bir birleşimi yayınlayacaktık.
+        Son sınav görsellerini en başta ayır ve karar
+        verene kadar bakma. Biz ilk denemelere güvenseydik
+        daha kötü bir birleşimi yayınlayacaktık.
       </li>
 
       <li>
-        Veriyi gözle ve sayarak kontrol et. İlk sınav setimizde yanlış
-        sütunu okuduğumuz için sahte görseller hiç girmemişti; fark edip
-        seti yeniden kurduk.
+        Veriyi gözle ve sayarak kontrol et. İlk sınav
+        setimizde yanlış sütunu okuduğumuz için sahte
+        görseller hiç girmemişti; fark edip seti yeniden
+        kurduk.
       </li>
 
       <li>
-        Bu iş bitmez. Her yeni üretici modeli zorlar, sınavın da düzenli
-        yenilenmesi gerekir.
+        Bu iş bitmez. Her yeni üretici modeli zorlar,
+        sınavın da düzenli yenilenmesi gerekir.
       </li>
     </ul>
 
@@ -887,8 +1081,8 @@ print(f"Yapay zekâ puanı: {100 / (1 + np.exp(-logit)):.0f}")</code></pre>
 </main>
 
 <script type="module">
-const $ = i => document.getElementById(i),
-      isci = new Worker('./dedektor.js', { type: 'module' });
+const $ = i => document.getElementById(i);
+const isci = new Worker('./dedektor.js', { type: 'module' });
 
 let ayar, no = 0, url;
 
@@ -898,6 +1092,7 @@ isci.onerror = () =>
   durum('Model başlatılamadı. Tarayıcınızı güncelleyip yeniden deneyin.');
 
 isci.onmessage = ({ data: d }) => {
+
   if (d.tur === 'ilerleme') {
     if (!ayar) {
       durum(
@@ -914,14 +1109,17 @@ isci.onmessage = ({ data: d }) => {
 
     $('kunye').append(
       'Model: ',
+
       Object.assign(document.createElement('a'), {
         href: ayar.kaynak,
         textContent: ayar.ad
       }),
+
       `, lisans: ${ayar.lisans}.`,
       ' ',
+
       Object.assign(document.createElement('a'), {
-        href: 'https://github.com/cagrisahin58/sahte-goruntu-tespiti#readme',
+        href: 'https://github.com/zehrabeyazgul/sahte-goruntu-tespiti#readme',
         textContent: 'Kaynaklar ve lisanslar'
       })
     );
@@ -937,7 +1135,9 @@ isci.onmessage = ({ data: d }) => {
 };
 
 function goster(d) {
+
   durum('Hazır.');
+
   $('olcek').hidden = !!d.hata;
   $('ayrinti').textContent = '';
 
@@ -948,14 +1148,33 @@ function goster(d) {
     return;
   }
 
-  const p = d.olasilik,
-        s = p >= ayar.esik.sahte
-          ? 'sahte'
-          : p <= ayar.esik.gercek
-            ? 'gercek'
-            : 'kararsiz';
+  const p = d.olasilik;
 
-  $('hukum').className = $('dolu').className = s;
+  const s = p >= ayar.esik.sahte
+    ? 'sahte'
+    : p <= ayar.esik.gercek
+      ? 'gercek'
+      : 'kararsiz';
+
+  // YAPAY ZEKÂ SKORU
+
+  $('skorDeger').textContent =
+    '%' + Math.round(p * 100);
+
+  // RİSK DÜZEYİ
+
+  $('riskDeger').textContent = {
+    sahte: 'Yüksek',
+    kararsiz: 'Belirsiz',
+    gercek: 'Düşük'
+  }[s];
+
+  $('riskDeger').className = 'rapor-deger ' + s;
+
+  // ANALİZ SONUCU
+
+  $('hukum').className = s;
+  $('dolu').className = s;
 
   $('hukum').textContent = {
     sahte: 'Büyük ihtimalle yapay zekâ',
@@ -969,31 +1188,46 @@ function goster(d) {
     kararsiz: 'Bazı izler var ama bir şey söylemeye yetmiyor.'
   }[s];
 
+  // RENKLİ SKOR ÇUBUĞU
+
   $('dolu').style.cssText =
     `width:${Math.max(2, p * 100)}%;background:var(--${s})`;
 
+  // RAPOR AYRINTILARI
+
   $('ayrinti').textContent =
     `Yapay zekâ puanı: 100 üzerinden ${Math.floor(p * 100)}. ` +
-    `Boyut ${d.width}×${d.height}, süre ${(d.sure / 1000).toFixed(1)} sn.`;
+    `Boyut ${d.width}×${d.height}, ` +
+    `süre ${(d.sure / 1000).toFixed(1)} sn.`;
 }
 
 function al(f) {
+
   if (!f) return;
 
   no++;
-  URL.revokeObjectURL(url);
+
+  if (url) URL.revokeObjectURL(url);
+
   url = URL.createObjectURL(f);
 
   $('onizleme').src = url;
   $('sonuc').hidden = false;
+
   $('hukum').className = '';
   $('hukum').textContent = 'İnceleniyor…';
-  $('aciklama').textContent = $('ayrinti').textContent = '';
+
+  $('aciklama').textContent = '';
+  $('ayrinti').textContent = '';
+
   $('olcek').hidden = true;
 
   if (ayar) durum('İnceleniyor…');
 
-  isci.postMessage({ no, blob: f });
+  isci.postMessage({
+    no,
+    blob: f
+  });
 }
 
 $('dosya').onchange = e => {
@@ -1001,18 +1235,21 @@ $('dosya').onchange = e => {
   e.target.value = '';
 };
 
-addEventListener('paste', e =>
-  al([...e.clipboardData.files].find(f => f.type.startsWith('image/')))
-);
+addEventListener('paste', e => {
+  al(
+    [...e.clipboardData.files]
+      .find(f => f.type.startsWith('image/'))
+  );
+});
 
 addEventListener('dragover', e => {
   e.preventDefault();
   $('alan').classList.add('ustunde');
 });
 
-addEventListener('dragleave', () =>
-  $('alan').classList.remove('ustunde')
-);
+addEventListener('dragleave', () => {
+  $('alan').classList.remove('ustunde');
+});
 
 addEventListener('drop', e => {
   e.preventDefault();
